@@ -232,15 +232,6 @@ func merge3DPathMM(path2D [][]float64, zProfiles []ZProfile) [][]float64 {
 	}
 	sort.Float64s(allDists)
 
-	// バブルソートまたは sort.Float64s
-	// for i := 0; i < len(allDists)-1; i++ {
-	// 	for j := 1; j < len(allDists); j++ {
-	// 		if allDists[i] > allDists[j] {
-	// 			allDists[i], allDists[j] = allDists[j], allDists[i]
-	// 		}
-	// 	}
-	// }
-
 	// 3. 重複排除（誤差 1mm = 0.001m 未満）
 	var uniqueDists []float64
 	for _, d := range allDists {
@@ -319,16 +310,6 @@ func mkIfcMultiDuct(fl *os.File, duct pkg.DuctData, hash int, pathMM [][]float64
 	fl.WriteString(fmt.Sprintf("#%d = IFCCARTESIANPOINT((0., 0., 0.));\n", pt0))
 	fl.WriteString(fmt.Sprintf("#%d = IFCDIRECTION((0., 0., 1.));\n", dirZ))
 	fl.WriteString(fmt.Sprintf("#%d = IFCDIRECTION((1., 0., 0.));\n", dirX))
-
-	// 2. 統合済み3D中心線 (IfcPolyline) の生成
-	// var ptRefs []string
-	// for _, pt := range pathMM {
-	// 	id := next()
-	// 	fl.WriteString(fmt.Sprintf("#%d = IFCCARTESIANPOINT((%.3f, %.3f, %.3f));\n", id, pt[0], pt[1], pt[2]))
-	// 	ptRefs = append(ptRefs, fmt.Sprintf("#%d", id))
-	// }
-	// polyLineID := next()
-	// fl.WriteString(fmt.Sprintf("#%d = IFCPOLYLINE((%s));\n", polyLineID, strings.Join(ptRefs, ", ")))
 
 	// 2. 12本分の円形プロファイル（使い回し用）を事前定義
 	const spacer = 35.0 // スペーサー間隔 (30〜40mmの中央値)
